@@ -42,31 +42,6 @@ class Matrix:
         Returns a copy of a matrix
         """
         return Matrix([row[:] for row in self.data])
-
-
-    def multiply(self, cols_y, rows_x):
-        """
-        1. Verify 2 matrices are eligible to be multiplied and 
-        2. Find their product matrices (if applicable)
-        3. If ineligible, print error message and continue program
-        """
-        product_m = Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]]) #figure out how to make this the dimensions of the inputted matrices, not just 3x3
-        #if dimensions are eligible to add matrices:
-        """
-        cols_y[0] + rows_x[0] = product_m[0,0]
-        cols_y[0] + rows_x[1] = product_m[1,0]
-        cols_y[0] + rows_x[2] = product_m[2,0]
-        cols_y[1] + rows_x[0] = product_m[0,1]
-        cols_y[1] + rows_x[1] = product_m[1,1]
-        cols_y[1] + rows_x[2] = product_m[2,1]
-        cols_y[2] + rows_x[0] = product_m[0,2]
-        cols_y[2] + rows_x[1] = product_m[1,2]
-        cols_y[2] + rows_x[2] = product_m[2,2]
-        #only for 3x3
-        #need to add each col or row and then multiply together to get 1 product_m coordinate
-
-        return product_m
-        """
     
     @staticmethod
     def identity(n):
@@ -98,7 +73,7 @@ class Matrix:
     # 3) times
     # ------------------------------------------------------------------
     
-    def add(self, y, ):
+    def add(self, y):
             """
             add together 2 matrices
             """
@@ -109,10 +84,15 @@ class Matrix:
                     sum_matrix.data[r][c] = self.data[r][c] + y.data[r][c]
             sum_matrix.print()
     
-    def times(self, alice):
-        """Returns the product of this matrix times alice."""
-        # TODO
-        pass
+    def times(self, y):
+        """Returns the product of this matrix times y."""
+        product_matrix = Matrix(int(self.rows), int(self.cols))
+
+        for r in range(product_matrix.rows):
+             for c in range(product_matrix.cols):
+                  for j in range(self.rows):
+                       product_matrix.data[r][c] = product_matrix.data[r][c]+(self.data[r][j]*y.data[j][c])
+        product_matrix.print()
 
 
     def scalarTimesRow(self, scalar, rownumber):
@@ -120,12 +100,10 @@ class Matrix:
         Returns a matrix with row `rownumber` multiplied by `scalar`
         """
         scalar_matrix = self.copy()
-        row = self.data[rownumber]
-        cols = int(self.cols)
-        for r in cols:
-            scalar_matrix[row][cols] = self.data[row][r] * scalar
+        for c in range(self.cols):
+            scalar_matrix.data[rownumber][c] = self.data[rownumber][c] * scalar
 
-        print(scalar_matrix)
+        scalar_matrix.print()
         
              
     # ------------------------------------------------------------------
@@ -133,7 +111,11 @@ class Matrix:
     # ------------------------------------------------------------------
     def switchRows(self, firstrow, secondrow):
         """Returns a matrix with rows `firstrow` and `secondrow` exchanged."""
-        # TODO
+        switched_matrix = self.copy()
+        row = list(len(self.rows))
+        for i in row:
+            switched_matrix.data[0][0] = switched_matrix.data[1][0]
+            switched_matrix.data[0][0] = switched_matrix.data[1][0]
         pass
 
     # ------------------------------------------------------------------
@@ -172,8 +154,8 @@ class Matrix:
 # Test class
 # ----------------------------------------------------------------------
 if __name__ == "__main__":
-    x = Matrix([[1, 2, 3], [3, 2, 1], [1, 3, 2], [2, 2, 1]])
-    y = Matrix([[3, 2, 2], [3, 4, 2], [1, 2, 1], [3, 1, 3]])
+    x = Matrix([[1, 2, 3], [3, 2, 1], [1, 3, 2]])
+    y = Matrix([[3, 2, 2], [3, 4, 2], [1, 2, 1]])
 
-    x.scalarTimesRow(2,1)
+    x.times(y)
 
