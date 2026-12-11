@@ -105,27 +105,34 @@ class Matrix:
 
         scalar_matrix.print()
         
-             
+            
     # ------------------------------------------------------------------
     # 5) switchRows
     # ------------------------------------------------------------------
     def switchRows(self, firstrow, secondrow):
         """Returns a matrix with rows `firstrow` and `secondrow` exchanged."""
         switched_matrix = self.copy()
-        row = list(len(self.rows))
-        for i in row:
-            switched_matrix.data[0][0] = switched_matrix.data[1][0]
-            switched_matrix.data[0][0] = switched_matrix.data[1][0]
-        pass
+        for c in range(self.cols):
+             switched_matrix[firstrow][c] = switched_matrix[secondrow][c]
+             switched_matrix[secondrow][c] = switched_matrix[firstrow][c]
+        switched_matrix.print()
 
     # ------------------------------------------------------------------
     # 6) linearCombRows
     # ------------------------------------------------------------------
     def linearCombRows(self, scalar, firstrow, secondrow):
         """Returns a matrix where scalar times row `firstrow` is added to row `secondrow`."""
-        # TODO
-        pass
 
+        new_matrix = self.copy()
+
+        scaled = Matrix(new_matrix.scalarTimesRow(scalar, firstrow))
+        added = scaled.copy()
+        for i in range(scaled.cols):
+            added_row = scaled.data[firstrow][i] + scaled.data[secondrow][i]
+        for i in range(added.cols)
+        #make the 'added' matrix the first row stays the same and the second row is 'added_row'
+
+        added.print()
     # ------------------------------------------------------------------
     # 7) rowreduce
     # ------------------------------------------------------------------
@@ -146,16 +153,25 @@ class Matrix:
         Returns the inverse of a square, invertible matrix and prints it.
         Hint: row reduce the matrix placed side by side with the identity matrix.
         """
-        # TODO
-        pass
-
-
+        inverted_matrix = Matrix(self.copy())
+        a = inverted_matrix.data[0][0]
+        b = inverted_matrix.data[0][1]
+        c = inverted_matrix.data[1][0]
+        d = inverted_matrix.data[1][1]
+        determinant = (a*d) - (b*c)                         #make determinant ad - bc
+        a = d   #swap positions of a and d
+        d = a   #swap positions of a and d
+        c = c*-1                      #make c negativa   
+        d = d*-1                      #make d negative
+        inverted_matrix = [a, b][c, d]
+        inverted_matrix.data = inverted_matrix.times(1/determinant)
+        inverted_matrix.print()
 # ----------------------------------------------------------------------
 # Test class
 # ----------------------------------------------------------------------
 if __name__ == "__main__":
-    x = Matrix([[1, 2, 3], [3, 2, 1], [1, 3, 2]])
+    x = Matrix([1, 2], [3, 4])
     y = Matrix([[3, 2, 2], [3, 4, 2], [1, 2, 1]])
 
-    x.times(y)
+    x.invert()
 
